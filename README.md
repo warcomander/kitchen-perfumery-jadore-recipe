@@ -1,7 +1,7 @@
-# Golden Orchard — Inspired-by J'adore Kitchen Perfume
+# Golden Hour — Inspired-by J'adore Roller Perfume
 
-A beginner DIY EDP recipe inspired by J'adore's public notes: grams per
-ingredient for one 30 g bottle, base-to-heart-to-top mixing order,
+A beginner DIY roller recipe inspired by J'adore's public notes: drops per
+ingredient for one 15 ml bottle, base-to-heart-to-top mixing order,
 maceration time and patch-test safety, in under 900 characters.
 `main.py` renders the recipe to `/output/entry.txt`.
 
