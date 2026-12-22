@@ -3,7 +3,8 @@
 Renders one short recipe from the drop tables below to
 /output/entry.txt. Counts are drops from one dropper style;
 60 drops of oil (about 3ml) plus 12ml perfumer's alcohol
-makes a 15ml roller at 20%.
+makes a 15ml roller at 20%. Layer totals are 16, 24 and 20
+drops, checked in recipe() before anything is written.
 """
 
 import os
