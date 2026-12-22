@@ -1,21 +1,21 @@
-"""Golden Hour 15ml roller: inspired-by J'adore recipe.
+"""Golden Orchard spray: inspired-by J'adore recipe.
 
 Renders one short recipe from the drop tables below to
 /output/entry.txt. Counts are drops from one dropper style;
-60 drops of oil (about 3ml) plus 12ml perfumer's alcohol
-makes a 15ml roller at 20%. Layer totals are 16, 24 and 20
-drops, checked in recipe() before anything is written.
+31 drops of oil (about 1.55ml) plus 8.5ml perfumer's alcohol
+makes a 10ml spray at about 15%. Layer totals are 8, 13 and
+10 drops, checked in recipe() before anything is written.
 """
 
 import os
 
-BASE = [("musk", 7), ("vanilla", 5), ("cedar", 2), ("blackberry", 2)]
-HEART = [("jasmine", 8), ("lily-of-the-valley", 4), ("tuberose", 3),
-         ("freesia", 2), ("rose", 3), ("orchid", 1), ("plum", 2),
+BASE = [("musk", 3), ("vanilla", 3), ("cedar", 1), ("blackberry", 1)]
+HEART = [("jasmine", 4), ("lily-of-the-valley", 2), ("tuberose", 1),
+         ("freesia", 1), ("rose", 2), ("orchid", 1), ("plum", 1),
          ("violet", 1)]
-TOP = [("pear", 8), ("melon", 3), ("magnolia", 3), ("peach", 3),
-       ("mandarin", 2), ("bergamot", 1)]
-ALCOHOL_ML = 12
+TOP = [("pear", 4), ("melon", 2), ("magnolia", 1), ("peach", 1),
+       ("mandarin", 1), ("bergamot", 1)]
+ALCOHOL_ML = 8.5
 
 
 def row(prefix, notes):
@@ -28,25 +28,26 @@ def recipe():
     heart = sum(d for _, d in HEART)
     top = sum(d for _, d in TOP)
     oils = base + heart + top
-    assert (base, heart, top, oils) == (16, 24, 20, 60)
-    assert oils // 20 + ALCOHOL_ML == 15
+    assert (base, heart, top, oils) == (8, 13, 10, 31)
+    assert abs(oils / 20 + ALCOHOL_ML - 10.05) < 1e-9
     lines = [
-        "Golden Hour 15ml roller \u2014 inspired by J'adore",
-        "Original inspired-by blend, not J'adore itself. Skin-safe "
-        "dropper oils, ten minutes, no scale.",
-        row(f"BASE {base} drops, warm anchor", BASE),
-        row(f"HEART {heart}, golden glow", HEART),
-        row(f"TOP {top}, juicy opening", TOP),
-        f"Oils total {oils} drops, about 3ml; add {ALCOHOL_ML}ml "
-        "perfumer's alcohol for 15ml at 20%, never vodka, using "
-        "one dropper style throughout.",
-        "Swirl the base in the roller, stir in the heart, then add "
-        f"the top last, checking {base}, {base + heart} and {oils}. "
-        "Cap, shake and label.",
-        "Rest 14 days cool and dark, rolling daily in week one. "
-        "Too strong? Add alcohol 1ml at a time; harsh? Rest it "
-        "a week.",
-        "Roll on pulse points, never rub. Flammable; ventilate. "
+        "Golden Orchard spray \u2014 J'adore-inspired",
+        "Original inspired-by blend, not J'adore. Skin-safe oils, "
+        "ten minutes, no scale.",
+        row(f"BASE {base} drops, anchor", BASE),
+        row(f"HEART {heart} drops, bloom", HEART),
+        row(f"TOP {top} drops, opening", TOP),
+        f"Oils total {oils} drops, about 1.55ml; syringe in "
+        f"{ALCOHOL_ML}ml perfumer's alcohol for 10ml at 15%, "
+        "never vodka, one dropper style.",
+        "Swirl base in the bottle, stir in heart, then add top "
+        f"last, checking {base}, {base + heart} and {oils}. "
+        "Cap, shake, label date.",
+        "Rest 14 days cool/dark, shaking daily week one; it "
+        "opens pear, blooms jasmine-rose, settles musk-vanilla.",
+        "Too strong? Add alcohol 1ml at a time; harsh? Rest "
+        "another week. Spray pulse points, never rub. "
+        "Flammable; ventilate.",
         "Patch-test inside elbow 24 hours; stop if red or itchy.",
     ]
     return "\n".join(lines)
