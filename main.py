@@ -4,7 +4,8 @@ Renders one short recipe from the drop tables below to
 /output/entry.txt. Counts are drops from one dropper style;
 31 drops of oil (about 1.55ml) plus 8.5ml perfumer's alcohol
 makes a 10ml spray at about 15%. Layer totals are 8, 13 and
-10 drops, checked in recipe() before anything is written.
+10 drops (cumulative checks 8, 21, 31 for the beginner),
+checked in recipe() before anything is written.
 """
 
 import os
@@ -15,6 +16,7 @@ HEART = [("jasmine", 4), ("lily-of-the-valley", 2), ("tuberose", 1),
          ("violet", 1)]
 TOP = [("pear", 4), ("melon", 2), ("magnolia", 1), ("peach", 1),
        ("mandarin", 1), ("bergamot", 1)]
+# Perfumer's alcohol measured by syringe; never vodka.
 ALCOHOL_ML = 8.5
 
 
